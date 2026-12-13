@@ -67,9 +67,18 @@ owner,name=repo.split('/')
 base='https://'+owner.lower()+'.github.io/'+('' if name.lower()==owner.lower()+'.github.io' else name+'/')
 rss=Element('rss',version='2.0'); ch=SubElement(rss,'channel')
 for k,v in [('title',title+' — Live Liner Notes'),('link',base),('description',subtitle)]:SubElement(ch,k).text=v
-item=SubElement(ch,'item')
-for k,v in [('title','Backstage — coming soon'),('link',base+'backstage/index.html'),('guid',base+'backstage/index.html'),('description','Follow upcoming announcements.')]:SubElement(item,k).text=v
+from email.utils import format_datetime
+from datetime import datetime, timezone
+releases=json.loads((p/'releases.json').read_text(encoding='utf-8'))
+for release in releases:
+    item=SubElement(ch,'item')
+    url=base+release['page']
+    for k,v in [('title',release['title']),('link',url),('guid',url),('description',release['description']),('pubDate',format_datetime(datetime.fromisoformat(release['date']).replace(tzinfo=timezone.utc),usegmt=True))]:
+        SubElement(item,k).text=v
+    for tag in release['tags']:SubElement(item,'category').text=tag
 (out/'feed.xml').write_bytes(tostring(rss,encoding='utf-8',xml_declaration=True))
+(out/'llms.txt').write_text('# '+title+'\n\n> '+subtitle+'\n\n## Publications\n\n'+''.join('- ['+r['title']+']('+base+r['markdown']+'): '+r['description']+'\n' for r in releases)+'\n## Feeds\n\n- [RSS]('+base+'feed.xml)\n',encoding='utf-8')
+shutil.copy2(p/'releases.json',out/'releases.json')
 collection=[{'title':t,'url':base+u+'.html','markdown':base+u+'.md'} for t,u in nav]
 (out/'collection.json').write_text(json.dumps(collection,indent=2),encoding='utf-8')
 op=Element('opml',version='2.0');SubElement(SubElement(op,'head'),'title').text=title;body=SubElement(op,'body')

@@ -1,3 +1,3 @@
-# Audio
+# Music
 
-Upload the authorized WAV as andy-voice-memo.wav, or change the Audio link in welcome.md.
+No recording is included in this text-only demonstration.
