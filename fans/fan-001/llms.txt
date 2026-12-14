@@ -1,0 +1,6 @@
+# Listener 1
+
+> Fictional listener publication.
+
+- [Interests](https://fanvaultlive.github.io/liner-notes-discovery-lab/fans/fan-001/index.md)
+- [RSS](https://raw.githubusercontent.com/FanVaultLive/liner-notes-discovery-lab/main/fans/fan-001/feed.xml)
