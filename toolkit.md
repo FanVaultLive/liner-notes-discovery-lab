@@ -2,7 +2,7 @@
 
 [RSS](feed.xml) · [Markdown liner notes](liner-notes.md) · [AI-readable index](llms.txt)
 
-Features
+**Features**
 - Markdown-based publishing.
 - Album artwork and image galleries.
 - Music player supporting authorized recordings.
@@ -15,9 +15,9 @@ Features
 - Open Web Toolkit.
 - Downloadable, portable Smart Bundle (ZIP).
 - Directory tree for direct file access.
-
   
-Technical specifications
+**Technical specifications**
+
 - Native Markdown (.md) files.
 - Automatic Markdown-to-HTML conversion.
 - Original Markdown preserved and published.
