@@ -15,6 +15,8 @@ Features
 - Open Web Toolkit.
 - Downloadable, portable Smart Bundle (ZIP).
 - Directory tree for direct file access.
+
+  
 Technical specifications
 - Native Markdown (.md) files.
 - Automatic Markdown-to-HTML conversion.
